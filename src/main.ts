@@ -48,6 +48,7 @@ import {
   type Platform,
 } from './pwa';
 import QRCodeStyling from 'qr-code-styling';
+import { enhanceColorInputs, refreshColorSwatches, setColorVisible } from './colorpicker';
 
 interface State {
   url: string;
@@ -211,7 +212,9 @@ function buildShell(): void {
     )
   );
 
-  app.append(topbar, installBanner, panelUrl, panelPreview, panelDesign, panelTemplates, panelHistory);
+  app.append(topbar, installBanner, panelUrl, panelPreview, panelTemplates, panelDesign, panelHistory);
+
+  enhanceColorInputs(app);
 
   bindUrlEvents();
   bindPreviewDelegation();
@@ -752,6 +755,7 @@ function syncDesignControls(): void {
 
   toggleColorRows();
   toggleCornerColorInputs();
+  refreshColorSwatches();
 }
 
 function toggleColorRows(): void {
@@ -759,18 +763,16 @@ function toggleColorRows(): void {
   document.querySelectorAll('#rowGradFrom, #rowGradTo, #rowGradRot').forEach((r) => {
     (r as HTMLElement).style.display = mode === 'solid' ? 'none' : '';
   });
-  const dotColor = $('#dDotColor') as HTMLElement | null;
-  if (dotColor) dotColor.style.display = mode === 'solid' ? '' : 'none';
+  const dotColor = $('#dDotColor') as HTMLInputElement | null;
+  setColorVisible(dotColor, mode === 'solid');
   const rotLabel = document.querySelector('#rowGradRot label') as HTMLElement | null;
   if (rotLabel) rotLabel.textContent = mode === 'radial' ? '角度(无影响)' : '渐变角度';
 }
 
 function toggleCornerColorInputs(): void {
   const show = state.design.useCustomCornerColor;
-  const c1 = $('#dCornerColor') as HTMLElement | null;
-  const c2 = $('#dCornerDotColor') as HTMLElement | null;
-  if (c1) c1.style.display = show ? '' : 'none';
-  if (c2) c2.style.display = show ? '' : 'none';
+  setColorVisible($('#dCornerColor') as HTMLInputElement | null, show);
+  setColorVisible($('#dCornerDotColor') as HTMLInputElement | null, show);
 }
 
 function applyDesignChange(patch: Partial<Design>): void {

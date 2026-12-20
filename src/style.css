@@ -633,3 +633,126 @@ details.group[open] > summary::after {
     transition: none !important;
   }
 }
+
+/* ---------- 自绘取色器 ---------- */
+.color-swatch-btn {
+  width: 42px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  cursor: pointer;
+  background: #000;
+  flex: none;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.cp-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 25, 20, 0.55);
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.cp-sheet {
+  width: 100%;
+  max-width: 520px;
+  background: var(--panel);
+  border-radius: 18px 18px 0 0;
+  padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18);
+}
+
+.cp-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.cp-preview {
+  width: 44px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  flex: none;
+}
+
+.cp-hex {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 0 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  text-transform: lowercase;
+}
+
+.cp-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.cp-row label {
+  width: 34px;
+  font-size: 14px;
+  color: var(--ink-2);
+  flex: none;
+}
+
+.cp-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+  min-width: 0;
+}
+
+.cp-hue {
+  accent-color: #888;
+  background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
+  border-radius: 6px;
+  height: 18px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cp-hue::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 22px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.cp-hue::-moz-range-thumb {
+  width: 20px;
+  height: 22px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+}
+
+.cp-presets {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.cp-preset {
+  aspect-ratio: 1;
+  border-radius: 7px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  padding: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
